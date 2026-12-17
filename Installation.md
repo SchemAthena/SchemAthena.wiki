@@ -47,7 +47,7 @@ dotnet run --project src/Schemathena.App -- serve --data ./data
 
 Trois possibilités :
 
-- importer le [modèle de démonstration](https://github.com/mikuznewycz/SchemAthena/blob/main/samples/demo-model) : `schemathena import samples/demo-model` ;
+- importer le [modèle de démonstration](https://github.com/SchemAthena/SchemAthena/blob/main/samples/demo-model) : `schemathena import samples/demo-model` ;
 - [lire une base Oracle](Synchro-Oracle) ;
 - créer les tables à la main dans **Administration → Tables**.
 
@@ -57,7 +57,7 @@ Trois possibilités :
 2. Arrêtez SchemAthena.
 3. Remplacez les fichiers du programme, en conservant le dossier `data` et vos réglages de `appsettings.json`.
    Avec Docker, récupérez la nouvelle image et recréez le conteneur : les données sont dans le volume.
-4. Relancez, puis consultez le [journal des modifications](https://github.com/mikuznewycz/SchemAthena/blob/main/CHANGELOG.md).
+4. Relancez, puis consultez le [journal des modifications](https://github.com/SchemAthena/SchemAthena/blob/main/CHANGELOG.md).
 
 ### Depuis StructuraDB 1.0.0
 
@@ -68,4 +68,4 @@ la lira plus, d'où l'intérêt de la sauvegarde. À changer à la main :
   `Schemathena__…` (l'application refuse de démarrer sinon) ;
 - la commande `structura` devient `schemathena` ;
 - dans une application hôte : `AddSchemathena`, `MapSchemathena`, et le paquet `Schemathena.Web` à la place de `StructuraDB` ;
-- avec `docker run`, gardez le nom de votre volume actuel (`-v structuradb-data:/data`).
+- avec `docker run`, utilisez le volume `schemathena-data` (`-v schemathena-data:/data`) après y avoir copié `structuradb-data` (voir le CHANGELOG 2.1.0).

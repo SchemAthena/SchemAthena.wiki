@@ -1,7 +1,7 @@
 # Format d'échange
 
 `export` et `import` utilisent un dossier (ou une archive zip) de fichiers JSON lisibles, faciles à versionner avec git.
-[samples/demo-model](https://github.com/mikuznewycz/SchemAthena/blob/main/samples/demo-model) en est un exemple.
+[samples/demo-model](https://github.com/SchemAthena/SchemAthena/blob/main/samples/demo-model) en est un exemple.
 
 | Fichier | Contenu |
 |---|---|
