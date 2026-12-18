@@ -1,5 +1,7 @@
 # Utilisation
 
+[English](Usage) · **Français**
+
 ## Consulter les tables
 
 **Tables** liste les tables par schéma. La fiche d'une table montre ses colonnes, ses index, ses références, un graphe de
@@ -24,8 +26,9 @@ dans le navigateur.
 
 ## Changer de langue
 
-Le bouton **EN** (ou **FR**), à côté du thème, passe l'interface en anglais (ou en français) et revient à la même page.
-Le choix est mémorisé dans un cookie. La langue par défaut se règle dans la [configuration](Configuration#langue).
+Le menu à côté du thème affiche la langue en cours. Choisissez **English** ou **Français** : la même page se rouvre dans
+cette langue.
+Le choix est mémorisé dans un cookie. La langue par défaut se règle dans la [configuration](Configuration-fr#langue).
 
 ## Lire un diagramme
 
@@ -37,7 +40,7 @@ Le choix est mémorisé dans un cookie. La langue par défaut se règle dans la 
 | survol d'une colonne ou d'un lien | isoler la relation |
 | tables en bleu | référencées par la table sélectionnée |
 | tables en orange | référencent la table sélectionnée |
-| en-tête vert | table de référence, selon vos [conventions](Configuration#conventions-de-nommage) |
+| en-tête vert | table de référence, selon vos [conventions](Configuration-fr#conventions-de-nommage) |
 | `NN` | colonne obligatoire |
 
 Les boutons de la barre règlent les colonnes affichées, la taille du texte et les libellés. **SVG** et **PNG** téléchargent
@@ -45,7 +48,7 @@ l'image.
 
 ## Dessiner un diagramme
 
-Il faut avoir le [droit de modifier](Configuration#droits-de-modification). Créez un diagramme avec **+** dans la liste,
+Il faut avoir le [droit de modifier](Configuration-fr#droits-de-modification). Créez un diagramme avec **+** dans la liste,
 puis ajoutez des tables avec **+ Tables**. **+ Liées** ajoute celles qui sont reliées à la sélection.
 
 | Raccourci | Action |
@@ -79,4 +82,4 @@ Sans numéro choisi, une version du modèle est numérotée `AA.SS.N` : année, 
 ## Sauvegarder
 
 **Administration → Import / export** télécharge tout le modèle dans une archive zip, qui peut être réimportée.
-Voir [Format d'échange](Format-d-echange).
+Voir [Format d'échange](Format-d-echange-fr).

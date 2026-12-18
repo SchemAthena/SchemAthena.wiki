@@ -1,9 +1,11 @@
 # Dépannage
 
+[English](Troubleshooting) · **Français**
+
 ## « Modification non autorisée depuis ce poste »
 
 Par défaut, seule la machine qui héberge SchemAthena peut modifier, et seulement par `localhost` ou `127.0.0.1`.
-Ouvrez le site à cette adresse, ou changez les [droits de modification](Configuration#droits-de-modification).
+Ouvrez le site à cette adresse, ou changez les [droits de modification](Configuration-fr#droits-de-modification).
 
 ## Le port est déjà utilisé
 
@@ -26,11 +28,11 @@ propriétaire. Le modèle n'est pas modifié dans ce cas.
 
 ## Une table attendue n'apparaît pas après la synchro
 
-Vérifiez les [tables ignorées](Configuration#tables-ignorées) du schéma, puis le rapport écrit dans le dossier `reports`.
+Vérifiez les [tables ignorées](Configuration-fr#tables-ignorées) du schéma, puis le rapport écrit dans le dossier `reports`.
 
 ## Mes colonnes techniques ne sont pas reconnues
 
-Elles dépendent de vos [conventions de nommage](Configuration#conventions-de-nommage).
+Elles dépendent de vos [conventions de nommage](Configuration-fr#conventions-de-nommage).
 
 ## Le problème persiste
 
