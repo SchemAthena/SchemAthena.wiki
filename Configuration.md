@@ -18,6 +18,8 @@ model settings (naming conventions), stored in the database with the tables.
 | `Sync` | `Local` | who can sync from the site, see [below](#sync-from-the-site) |
 | `Path` | empty | mount path, standalone executable only (for example `/schemathena`) |
 | `Language` | `fr` | default interface language: `fr` or `en`, see below |
+| `KeysDirectory` | empty | keys that encrypt the passwords of saved databases; empty = `keys` in `DataDirectory` |
+| `ConfigureHangfire` | `true` | `false` if the host application already configures Hangfire |
 
 The listening address is the `Urls` key, outside the section (`http://localhost:5080` by default), or the `--urls` option.
 
@@ -67,6 +69,22 @@ the same values as `Editing`. It comes on top of the right to edit (`Editing` or
 With the default value, `Local`, the tab is hidden from other machines, and also **with Docker**: seen from the
 container, no request is local. To enable it there, set `Schemathena__Sync: Everyone` and keep the port bound to
 `127.0.0.1`. On a network, only open it behind authentication and HTTPS: the database password goes through the site.
+
+### Saved databases and automatic sync
+
+The **Sync** tab keeps a list of databases (type, address, account, schemas): it is the only way to sync from the site.
+A database's form has a **Test the connection** button. Each one can be synchronised on demand (▶: preview, then
+**Apply to the model**) or on a cron schedule (`0 3 * * *`: every night at 3 am), run by [Hangfire](https://www.hangfire.io/) inside the site's
+process. Automatic sync **applies** the changes to the model; the result of the last run is shown in the list.
+
+- The password is encrypted with ASP.NET Core data protection and never sent back to the browser. The keys are in
+  `data/keys` (on Windows, themselves encrypted with DPAPI). **Back up this folder with the database and protect it**:
+  without it, passwords must be entered again; with Docker, it is in the `data` volume.
+- Saved databases are not part of exports or imports.
+- The server always uses the saved type, address and account: the password cannot be sent to another database.
+  Without a saved password, it is asked for at each manual sync.
+- Hangfire keeps its jobs in memory; schedules are read again from the database at each start. A host application that
+  has its own Hangfire sets `ConfigureHangfire` to `false`: the jobs are added to it.
 
 ## Naming conventions
 
